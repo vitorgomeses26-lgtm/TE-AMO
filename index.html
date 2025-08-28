@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eu Te Amo 💗</title>
+  <meta name="description" content="" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink-1:#fff0f6; /* fundo */
+      --pink-2:#ffd6e7; /* gradiente */
+      --pink-3:#ffb3d2; /* detalhes */
+      --pink-4:#ff6fa5; /* destaque */
+      --pink-5:#ff2e7a; /* forte */
+      --text:#7f3355;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 80% -10%, var(--pink-2), transparent 60%),
+                  radial-gradient(900px 700px at -10% 0%, var(--pink-3), transparent 60%),
+                  linear-gradient(180deg, var(--pink-1), #ffeaf3 40%);
+      font-family: 'Quicksand', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* Cintilhinhos no fundo */
+    .sparkles{
+      position:fixed; inset:0; pointer-events:none; overflow:hidden;
+    }
+    .sparkles span{
+      position:absolute; width:4px; height:4px; border-radius:50%;
+      background:rgba(255,255,255,.8); filter:drop-shadow(0 0 6px #fff);
+      animation: twinkle 3.5s infinite ease-in-out;
+    }
+    @keyframes twinkle{
+      0%,100%{ opacity:.2; transform:scale(.8)}
+      50%{ opacity:1; transform:scale(1)}
+    }
+
+    /* Container principal */
+    .wrap{ min-height:100%; display:grid; place-items:center; padding:24px }
+
+    .card{
+      position:relative;
+      width:min(880px, 92vw);
+      background:rgba(255,255,255,.7);
+      border:1.5px solid #ffd0e6;
+      backdrop-filter:saturate(140%) blur(6px);
+      border-radius:28px;
+      box-shadow:0 20px 60px rgba(255, 111, 165, .25);
+      padding: clamp(20px, 4vw, 42px);
+      overflow:hidden;
+    }
+
+    .badge{
+      position:absolute; top:14px; right:14px;
+      background:linear-gradient(135deg, #fff, #ffe3ef);
+      border:1px solid #ffd0e6;
+      border-radius:999px; padding:8px 12px; font-size:12px; letter-spacing:.4px;
+      display:flex; align-items:center; gap:8px; color:var(--text);
+    }
+
+    .title{
+      text-align:center; margin:14px 0 10px;
+      font-family:'Sacramento', cursive; font-size: clamp(42px, 10vw, 82px);
+      color:var(--pink-5);
+      text-shadow:0 2px 0 #ffd6e7, 0 9px 24px rgba(255, 47, 121, .3);
+    }
+
+    .subtitle{ text-align:center; font-size:clamp(14px, 2.6vw, 18px); opacity:.85; margin-bottom:14px }
+
+    .photo-area{
+      display:grid; place-items:center; margin: 14px auto 6px;
+    }
+
+    .photo{
+      width:min(320px, 70vw); aspect-ratio:1/1; border-radius:26px; overflow:hidden; position:relative;
+      border:3px solid #ffd6e7; box-shadow:0 18px 40px rgba(255, 47, 121, .18);
+      background:#fff;
+      animation: floaty 5.5s ease-in-out infinite;
+    }
+    .photo img{ width:100%; height:100%; object-fit:cover; display:block }
+
+    .ribbon{
+      position:absolute; top:10px; left:10px; padding:6px 10px; font-size:12px; border-radius:999px;
+      background:linear-gradient(135deg, #ffb3d2, #ff6fa5); color:#fff; border:1px solid rgba(255,255,255,.6);
+      box-shadow:0 8px 16px rgba(255,47,121,.25);
+    }
+
+    @keyframes floaty{
+      0%,100%{ transform:translateY(0)}
+      50%{ transform:translateY(-10px)}
+    }
+
+    /* Mensagem */
+    .message{
+      text-align:center; margin:18px auto 10px; max-width:48ch; line-height:1.6; font-size:clamp(15px, 2.6vw, 18px)
+    }
+
+    /* Botão coração */
+    .cta{
+      display:flex; justify-content:center; margin:22px 0 10px;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer; border-radius:999px; padding:12px 20px; font-weight:700;
+      background:linear-gradient(135deg, var(--pink-4), var(--pink-5)); color:#fff;
+      box-shadow:0 12px 28px rgba(255,47,121,.35); transition: transform .12s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform:translateY(-2px); box-shadow:0 18px 34px rgba(255,47,121,.45) }
+
+    /* Coraçõezinhos Hello-Kitty style */
+    .hearts{ position:absolute; inset:0; overflow:hidden; pointer-events:none }
+    .heart{
+      position:absolute; width:36px; height:32px; transform:translate(-50%,-50%);
+      animation: floatUp var(--dur, 9s) linear infinite; opacity:.9;
+      filter: drop-shadow(0 8px 10px rgba(255,47,121,.15));
+    }
+    @keyframes floatUp{
+      0%{ transform:translate(var(--x, 0), 110vh) scale(var(--s,1)); opacity:0 }
+      12%{ opacity:1 }
+      100%{ transform:translate(var(--x, 0), -10vh) scale(var(--s,1)); opacity:0 }
+    }
+
+    /* Desenha um coração via CSS */
+    .heart::before, .heart::after{
+      content:''; position:absolute; width:18px; height:28px; background:var(--pink-4); border-radius:18px 18px 0 0;
+      transform:rotate(-45deg); transform-origin: 0 100%; top:6px; left:9px;
+    }
+    .heart::after{ left:auto; right:9px; transform:rotate(45deg); transform-origin:100% 100% }
+
+    /* Laçinho (bow) para vibe Hello Kitty) */
+    .bow{ position:absolute; width:20px; height:14px; top:-6px; right:-4px }
+    .bow svg{ width:100%; height:100% }
+
+    /* Rodapé simples */
+    footer{ text-align:center; padding:22px 0 6px; font-size:12px; opacity:.6 }
+
+  </style>
+</head>
+<body>
+  <!-- Pontinhos brilhantes no fundo -->
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <main class="card" role="main" aria-label="Cartão romântico">
+      <div class="badge" aria-hidden="true">
+        <span>💗 Feito com amor</span>
+      </div>
+
+      <h1 class="title">Eu Te Amo</h1>
+      <p class="subtitle"></p>
+
+      <section class="photo-area">
+<figure class="photo">
+<!-- agora a foto vem da pasta img -->
+<img src="./img/IMG1.jpg" alt="Foto dela" id="mainPhoto" />
+<figcaption class="ribbon">Minha princesa</figcaption>
+</figure>
+</section>
+
+      <p class="message">
+        Te amo hoje, amanhã e sempre. 💖
+      </p>
+
+      <div class="cta">
+        <button class="btn" id="btnLove" aria-label="Enviar um beijo">Enviar um beijinho 😘</button>
+      </div>
+
+      <!-- corações flutuantes -->
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+    </main>
+
+    <footer>
+      Feito especialmente para você 💌
+    </footer>
+  </div>
+
+  <script>
+    // Gera estrelinhas (sparkles) aleatórias no fundo
+    const sparkles = document.querySelector('.sparkles');
+    const sparkleCount = 70;
+    for(let i=0;i<sparkleCount;i++){
+      const s = document.createElement('span');
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = Math.random()*100 + 'vh';
+      s.style.animationDelay = (Math.random()*3)+'s';
+      s.style.opacity = Math.random().toFixed(2);
+      sparkles.appendChild(s);
+    }
+
+    // Corações flutuantes com lacinho (vibe Hello Kitty)
+    const hearts = document.getElementById('hearts');
+    const makeHeart = () => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const x = Math.random()*100;  // vw
+      const s = 0.7 + Math.random()*0.9; // escala
+      const d = 8 + Math.random()*6; // duração
+      h.style.setProperty('--x', x+'vw');
+      h.style.setProperty('--s', s);
+      h.style.setProperty('--dur', d+'s');
+
+      // Laço SVG
+      const bow = document.createElement('div');
+      bow.className = 'bow';
+      bow.innerHTML = `
+        <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ff9ac4"/>
+              <stop offset="100%" stop-color="#ff4b96"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="30" cy="40" rx="26" ry="18" fill="url(#g)" stroke="#ff7fb4" stroke-width="4"/>
+          <ellipse cx="90" cy="40" rx="26" ry="18" fill="url(#g)" stroke="#ff7fb4" stroke-width="4"/>
+          <circle cx="60" cy="40" r="12" fill="#ff6fa5" stroke="#ff3a8a" stroke-width="4"/>
+        </svg>`;
+      h.appendChild(bow);
+
+      hearts.appendChild(h);
+      // remove quando termina a animação para não pesar
+      setTimeout(()=> hearts.removeChild(h), (d*1000));
+    }
+
+    // solta corações continuamente
+    setInterval(()=> makeHeart(), 500);
+    // solta alguns no início
+    for(let i=0;i<8;i++) makeHeart();
+
+    // Botão que dispara uma chuva de corações
+    document.getElementById('btnLove').addEventListener('click', () => {
+      for(let i=0;i<14;i++){
+        setTimeout(()=> makeHeart(), i*90);
+      }
+    });
+
+    // Acessório: suporte simples a trocar foto via arrastar-e-soltar (desktop)
+    const photoImg = document.querySelector('.photo img');
+    const photo = document.querySelector('.photo');
+    photo.addEventListener('dragover', e=>{ e.preventDefault(); photo.style.borderColor = '#ff6fa5';});
+    photo.addEventListener('dragleave', ()=>{ photo.style.borderColor = '#ffd6e7';});
+    photo.addEventListener('drop', e=>{
+      e.preventDefault();
+      const file = e.dataTransfer.files[0];
+      if(file && file.type.startsWith('image/')){
+        const reader = new FileReader();
+        reader.onload = ev => { photoImg.src = ev.target.result; };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>
